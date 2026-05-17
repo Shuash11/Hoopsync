@@ -24,7 +24,7 @@ A feature-rich basketball scoreboard application built with Flutter. Perfect for
 
 1. Clone this repository:
    ```sh
-   git clone <repository-url>
+   git clone https://github.com/Shuash11/Hoopsync
    cd project
    ```
 
