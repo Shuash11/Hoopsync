@@ -64,13 +64,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   style: ElevatedButton.styleFrom(
                       minimumSize: const Size(double.infinity, 50)),
                   onPressed: () {
+                    FocusScope.of(context).unfocus();
                     final match = BasketballMatch(
                       homeTeam: Team(name: _homeController.text),
                       awayTeam: Team(name: _awayController.text),
                       gameTime: Duration(minutes: _minutes),
                       quarterMinutes: _minutes,
                     );
-                    Navigator.push(
+                    Navigator.pushReplacement(
                         context,
                         MaterialPageRoute(
                             builder: (c) => ScoreboardScreen(match: match)));

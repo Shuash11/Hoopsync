@@ -165,13 +165,23 @@ class _ScoreboardScreenState extends State<ScoreboardScreen> {
   }
 
   void _resetShotClock24() {
-    _shotClockNotifier.value = 24;
-    match.shotClock = 24;
+    _stopTimer();
+    setState(() {
+      _shotClockNotifier.value = 24;
+      match.shotClock = 24;
+      _isRunning = false;
+      _pauseReason = 'manual';
+    });
   }
 
   void _resetShotClock14() {
-    _shotClockNotifier.value = 14;
-    match.shotClock = 14;
+    _stopTimer();
+    setState(() {
+      _shotClockNotifier.value = 14;
+      match.shotClock = 14;
+      _isRunning = false;
+      _pauseReason = 'manual';
+    });
   }
 
   void _resetGameClock() {
@@ -212,6 +222,7 @@ class _ScoreboardScreenState extends State<ScoreboardScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
+      resizeToAvoidBottomInset: false,
       body: SafeArea(
         child: Column(
           children: [
