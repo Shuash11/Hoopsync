@@ -18,11 +18,13 @@ class TeamCard extends StatelessWidget {
     required this.onFoulAdd,
   });
 
+  static const Color _foulColor5 = Colors.red;
+  static const Color _foulColorDefault = Colors.amber;
+  static const double _minIconSize = 16;
+
   @override
   Widget build(BuildContext context) {
-    final Color foulColor = fouls >= 5 ? Colors.red : Colors.amber;
-    final scale = MediaQuery.of(context).size.width / 400;
-    final iconSize = (36 * scale).clamp(22, 36).toDouble();
+    final foulColor = fouls >= 5 ? _foulColor5 : _foulColorDefault;
 
     return Column(
       mainAxisSize: MainAxisSize.max,
@@ -48,46 +50,39 @@ class TeamCard extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.max,
               children: [
-                // Increment Button
                 IconButton(
                   onPressed: onScoreAdd,
                   constraints: const BoxConstraints(minWidth: 20, maxWidth: 32, minHeight: 20, maxHeight: 32),
                   padding: EdgeInsets.zero,
-                  icon: Icon(Icons.keyboard_arrow_up, color: Colors.green, size: iconSize.clamp(16, 28)),
+                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.green, size: _minIconSize),
                 ),
-                // Big Score Number - dynamically fills available space
                 Expanded(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final fontSize = constraints.maxHeight * 0.85;
-                      return FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          "$score",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: fontSize,
-                            fontWeight: FontWeight.bold,
-                            fontFamily: 'Courier',
-                          ),
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        "$score",
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 120,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: 'Courier',
                         ),
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 ),
-                // Decrement Button
                 IconButton(
                   onPressed: onScoreRemove,
                   constraints: const BoxConstraints(minWidth: 20, maxWidth: 32, minHeight: 20, maxHeight: 32),
                   padding: EdgeInsets.zero,
-                  icon: Icon(Icons.keyboard_arrow_down, color: Colors.redAccent, size: iconSize.clamp(16, 28)),
+                  icon: const Icon(Icons.keyboard_arrow_down, color: Colors.redAccent, size: _minIconSize),
                 ),
               ],
             ),
           ),
         ),
         const SizedBox(height: 4),
-        // Foul Indicator Button
         GestureDetector(
           onTap: onFoulAdd,
           child: Container(

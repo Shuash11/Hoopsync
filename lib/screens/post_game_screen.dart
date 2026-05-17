@@ -33,7 +33,7 @@ class _PostGameScreenState extends State<PostGameScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final scale = MediaQuery.of(context).size.width / 400;
+    final scale = MediaQuery.sizeOf(context).width / 400;
     final scoreFontSize = (40 * scale).clamp(20, 40).toDouble();
     final match = widget.match;
 

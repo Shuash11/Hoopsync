@@ -23,7 +23,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _loadMatches() async {
     try {
       final matches = await DatabaseService().getAllMatches();
-      if (mounted) setState(() { _pastMatches = matches; _loading = false; });
+      if (mounted) {
+        setState(() {
+          _pastMatches = matches;
+          _loading = false;
+        });
+      }
     } catch (_) {
       if (mounted) setState(() => _loading = false);
     }
@@ -31,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final scale = MediaQuery.of(context).size.width / 400;
+    final scale = MediaQuery.sizeOf(context).width / 400;
     final iconSize = (100 * scale).clamp(60, 100).toDouble();
     final titleSize = (32 * scale).clamp(22, 36).toDouble();
 
@@ -39,27 +44,43 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: Colors.black,
       body: SafeArea(
         child: _loading
-            ? const Center(child: CircularProgressIndicator(strokeWidth: 2, color: Colors.orange))
+            ? const Center(
+                child: CircularProgressIndicator(
+                    strokeWidth: 2, color: Colors.orange))
             : _pastMatches.isEmpty
                 ? Center(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.sports_basketball, size: iconSize, color: Colors.orange),
+                        Icon(Icons.sports_basketball,
+                            size: iconSize, color: Colors.orange),
                         const SizedBox(height: 8),
-                        Text("HOOPS SYNC", style: TextStyle(color: Colors.white, fontSize: titleSize, fontWeight: FontWeight.bold, letterSpacing: 3)),
+                        Text("HOOPS SYNC",
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: titleSize,
+                                fontWeight: FontWeight.bold,
+                                letterSpacing: 3)),
                         const SizedBox(height: 20),
                         ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.orange,
-                            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 28, vertical: 14),
                           ),
                           onPressed: () async {
-                            await Navigator.push(context, MaterialPageRoute(builder: (c) => const SettingsScreen()));
+                            await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (c) => const SettingsScreen()));
                             _loadMatches();
                           },
-                          icon: const Icon(Icons.add, color: Colors.black, size: 20),
-                          label: const Text("START NEW MATCH", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+                          icon: const Icon(Icons.add,
+                              color: Colors.black, size: 20),
+                          label: const Text("START NEW MATCH",
+                              style: TextStyle(
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.bold)),
                         ),
                       ],
                     ),
@@ -71,21 +92,37 @@ class _HomeScreenState extends State<HomeScreen> {
                         fit: BoxFit.scaleDown,
                         child: Column(
                           children: [
-                            Icon(Icons.sports_basketball, size: iconSize.clamp(40, 60), color: Colors.orange),
+                            Icon(Icons.sports_basketball,
+                                size: iconSize.clamp(40, 60),
+                                color: Colors.orange),
                             const SizedBox(height: 4),
-                            Text("HOOPS SYNC", style: TextStyle(color: Colors.white, fontSize: titleSize.clamp(18, 28), fontWeight: FontWeight.bold, letterSpacing: 3)),
+                            Text("HOOPS SYNC",
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: titleSize.clamp(18, 28),
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 3)),
                             const SizedBox(height: 12),
                             ElevatedButton.icon(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: Colors.orange,
-                                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 28, vertical: 14),
                               ),
                               onPressed: () async {
-                                await Navigator.push(context, MaterialPageRoute(builder: (c) => const SettingsScreen()));
+                                await Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (c) =>
+                                            const SettingsScreen()));
                                 _loadMatches();
                               },
-                              icon: const Icon(Icons.add, color: Colors.black, size: 20),
-                              label: const Text("START NEW MATCH", style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+                              icon: const Icon(Icons.add,
+                                  color: Colors.black, size: 20),
+                              label: const Text("START NEW MATCH",
+                                  style: TextStyle(
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.bold)),
                             ),
                           ],
                         ),
@@ -106,7 +143,12 @@ class _HomeScreenState extends State<HomeScreen> {
             SizedBox(width: 16),
             Icon(Icons.history, color: Colors.orange, size: 18),
             SizedBox(width: 6),
-            Text("MATCH HISTORY", style: TextStyle(color: Colors.orange, fontSize: 14, fontWeight: FontWeight.bold, letterSpacing: 1)),
+            Text("MATCH HISTORY",
+                style: TextStyle(
+                    color: Colors.orange,
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1)),
           ],
         ),
         const SizedBox(height: 8),
@@ -146,7 +188,8 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
             ? 'TIE'
             : match.awayTeam.name;
 
-    final dateStr = '${match.createdAt.month}/${match.createdAt.day}/${match.createdAt.year}';
+    final dateStr =
+        '${match.createdAt.month}/${match.createdAt.day}/${match.createdAt.year}';
 
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
@@ -174,14 +217,19 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
                             Expanded(
                               child: Text(
                                 match.homeTeam.name,
-                                style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold),
                               ),
                             ),
                             const SizedBox(width: 8),
                             Text(
                               '${match.homeTeam.score}',
                               style: TextStyle(
-                                color: winner == match.homeTeam.name ? Colors.greenAccent : Colors.white,
+                                color: winner == match.homeTeam.name
+                                    ? Colors.greenAccent
+                                    : Colors.white,
                                 fontSize: 18,
                                 fontFamily: 'Courier',
                                 fontWeight: FontWeight.bold,
@@ -195,14 +243,17 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
                             Expanded(
                               child: Text(
                                 match.awayTeam.name,
-                                style: const TextStyle(color: Colors.white70, fontSize: 14),
+                                style: const TextStyle(
+                                    color: Colors.white70, fontSize: 14),
                               ),
                             ),
                             const SizedBox(width: 8),
                             Text(
                               '${match.awayTeam.score}',
                               style: TextStyle(
-                                color: winner == match.awayTeam.name ? Colors.greenAccent : Colors.white70,
+                                color: winner == match.awayTeam.name
+                                    ? Colors.greenAccent
+                                    : Colors.white70,
                                 fontSize: 18,
                                 fontFamily: 'Courier',
                                 fontWeight: FontWeight.bold,
@@ -217,12 +268,16 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      Text(dateStr, style: const TextStyle(color: Colors.white38, fontSize: 10)),
+                      Text(dateStr,
+                          style: const TextStyle(
+                              color: Colors.white38, fontSize: 10)),
                       const SizedBox(height: 4),
                       Text(
                         winner == 'TIE' ? 'TIE' : '$winner WINS',
                         style: TextStyle(
-                          color: winner == 'TIE' ? Colors.amber : Colors.greenAccent,
+                          color: winner == 'TIE'
+                              ? Colors.amber
+                              : Colors.greenAccent,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                         ),
@@ -230,14 +285,16 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
                     ],
                   ),
                   IconButton(
-                    icon: Icon(Icons.delete_outline, color: Colors.red, size: 18),
+                    icon:
+                        Icon(Icons.delete_outline, color: Colors.red, size: 18),
                     onPressed: () => _confirmDelete(),
                     padding: EdgeInsets.zero,
                     constraints: const BoxConstraints(),
                     splashRadius: 16,
                   ),
                   const SizedBox(width: 4),
-                  Icon(_expanded ? Icons.expand_less : Icons.expand_more, color: Colors.white38, size: 20),
+                  Icon(_expanded ? Icons.expand_less : Icons.expand_more,
+                      color: Colors.white38, size: 20),
                 ],
               ),
             ),
@@ -259,7 +316,8 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
           children: [
             Icon(Icons.warning_amber_rounded, color: Colors.orange, size: 22),
             SizedBox(width: 8),
-            Text('Delete Match', style: TextStyle(color: Colors.white, fontSize: 18)),
+            Text('Delete Match',
+                style: TextStyle(color: Colors.white, fontSize: 18)),
           ],
         ),
         content: Text(
@@ -269,12 +327,15 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('CANCEL', style: TextStyle(color: Colors.white54, fontWeight: FontWeight.bold)),
+            child: const Text('CANCEL',
+                style: TextStyle(
+                    color: Colors.white54, fontWeight: FontWeight.bold)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('DELETE', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: const Text('DELETE',
+                style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -305,37 +366,60 @@ class _MatchHistoryCardState extends State<_MatchHistoryCard> {
           Row(
             children: [
               const SizedBox(width: 24),
-              const Expanded(child: Text('SCORE', style: TextStyle(color: Colors.orange, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
-              const Expanded(child: Text('FOULS', style: TextStyle(color: Colors.orange, fontSize: 10, fontWeight: FontWeight.bold), textAlign: TextAlign.center)),
+              const Expanded(
+                  child: Text('SCORE',
+                      style: TextStyle(
+                          color: Colors.orange,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center)),
+              const Expanded(
+                  child: Text('FOULS',
+                      style: TextStyle(
+                          color: Colors.orange,
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold),
+                      textAlign: TextAlign.center)),
             ],
           ),
           const SizedBox(height: 4),
           // Quarter rows
           ...qData.map((q) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 2),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 24,
-                  child: Text(q.label, style: const TextStyle(color: Colors.white54, fontSize: 11, fontWeight: FontWeight.bold)),
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 24,
+                      child: Text(q.label,
+                          style: const TextStyle(
+                              color: Colors.white54,
+                              fontSize: 11,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${q.homeScore}-${q.awayScore}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontFamily: 'Courier',
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Expanded(
+                      child: Text(
+                        '${q.homeFouls}-${q.awayFouls}',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                            color: Colors.redAccent,
+                            fontSize: 12,
+                            fontFamily: 'Courier'),
+                      ),
+                    ),
+                  ],
                 ),
-                Expanded(
-                  child: Text(
-                    '${q.homeScore}-${q.awayScore}',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontSize: 13, fontFamily: 'Courier', fontWeight: FontWeight.bold),
-                  ),
-                ),
-                Expanded(
-                  child: Text(
-                    '${q.homeFouls}-${q.awayFouls}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.redAccent, fontSize: 12, fontFamily: 'Courier'),
-                  ),
-                ),
-              ],
-            ),
-          )),
+              )),
         ],
       ),
     );

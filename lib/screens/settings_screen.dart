@@ -25,26 +25,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Match Setup"), backgroundColor: Colors.black),
-      body: SafeArea(
+      appBar: AppBar(
+          title: const Text("Match Setup"), backgroundColor: Colors.black),
+      body: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
         child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              TextField(controller: _homeController, decoration: const InputDecoration(labelText: "Home Team Name")),
-              const SizedBox(height: 16),
-              TextField(controller: _awayController, decoration: const InputDecoration(labelText: "Away Team Name")),
-              const SizedBox(height: 20),
-              DropdownButton<int>(
-                value: _minutes,
-                dropdownColor: Colors.grey[900],
-                isExpanded: true,
-                items: [1, 5, 8, 10, 12].map((m) => DropdownMenuItem(value: m, child: Text("$m Minutes Per Quarter"))).toList(),
-                onChanged: (v) => setState(() => _minutes = v!),
-              ),
-              const Spacer(),
-              ElevatedButton(
-                  style: ElevatedButton.styleFrom(minimumSize: const Size(double.infinity, 50)),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  controller: _homeController,
+                  decoration:
+                      const InputDecoration(labelText: "Home Team Name"),
+                  textInputAction: TextInputAction.next,
+                ),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _awayController,
+                  decoration:
+                      const InputDecoration(labelText: "Away Team Name"),
+                  textInputAction: TextInputAction.done,
+                ),
+                const SizedBox(height: 20),
+                DropdownButton<int>(
+                  value: _minutes,
+                  dropdownColor: Colors.grey[900],
+                  isExpanded: true,
+                  items: [1, 5, 8, 10, 12]
+                      .map((m) => DropdownMenuItem(
+                          value: m, child: Text("$m Minutes Per Quarter")))
+                      .toList(),
+                  onChanged: (v) => setState(() => _minutes = v!),
+                ),
+                const SizedBox(height: 32),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      minimumSize: const Size(double.infinity, 50)),
                   onPressed: () {
                     final match = BasketballMatch(
                       homeTeam: Team(name: _homeController.text),
@@ -52,11 +70,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       gameTime: Duration(minutes: _minutes),
                       quarterMinutes: _minutes,
                     );
-                    Navigator.push(context, MaterialPageRoute(builder: (c) => ScoreboardScreen(match: match)));
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (c) => ScoreboardScreen(match: match)));
                   },
                   child: const Text("CONFIRM & GO TO COURT"),
                 ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
